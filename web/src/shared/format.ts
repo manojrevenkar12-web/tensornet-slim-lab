@@ -8,5 +8,5 @@ export const NAME: Record<string, string> = {
 export const pct = (v: number | null | undefined, d = 0) => (v == null ? "–" : `${(100 * v).toFixed(d)}%`);
 export const num = (v: number | null | undefined, d = 3) => (v == null ? "–" : v.toFixed(d));
 export const sgn = (v: number | null | undefined, d = 3) => (v == null ? "–" : `${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(d)}`);
-export const label = (key: string, m: { method: string; budget: number }) =>
+export const label = (m: { method: string; budget: number }) =>
   m.method === "int8" || m.method === "int4" ? NAME[m.method] : `${NAME[m.method]} @ ${Math.round(m.budget * 100)}%`;

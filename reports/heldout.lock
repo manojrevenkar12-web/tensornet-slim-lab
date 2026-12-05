@@ -1,0 +1,28 @@
+{
+ "locked_at": "2026-12-05T19:38:06+00:00",
+ "report": "0c788cfc364e0a9cbc68d9868ca55847c58a96b316329856d67507f93547b6a2",
+ "decision_files": {
+  "configs/lab.yml": "c052d7a23729be1fffe67aa451d486173e644248e830cf447798ce7699f43cfd",
+  "configs/evals.yml": "acb36613b72d9ce92bb0c257aa5e4adcb93b7ef33a9327fa8f37af909a7e71dc",
+  "src/tsl/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "src/tsl/compress/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "src/tsl/compress/apply.py": "085004db55c956f8b373937a1e9cb2f437089c4e0fde33e9ee7f93b01e715a52",
+  "src/tsl/compress/layers.py": "72d2f1eb771865f39012241feb21136f591b870968742666a0d9986be885efb3",
+  "src/tsl/compress/mpo.py": "52f62bf541b2c9141f334ce2d380dc4413ccda202817083fd4cfea6c4f40ff2e",
+  "src/tsl/config.py": "f1056684af276b4a29a1b19dd19e87b8f1a8c3cb09f1edbd65d8fd0bf486625b",
+  "src/tsl/data/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "src/tsl/data/corpus.py": "bc42c17ac099a3893f9dcba539d169afb5af908e55651d0fa4f83bc18f3e6817",
+  "src/tsl/data/tokens.py": "da5dcf5593bef673566f0a5d32f93b82ff6febe649f0bc06745754e5bfc5beb0",
+  "src/tsl/evals/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "src/tsl/evals/harness.py": "c7a3affbe67ff036ed4c9bd4fab866bb94ceab52191003cb4b40255481451584",
+  "src/tsl/lab/study.py": "e143e48adb206ab3263fb6759fdef04286e2a1a814aa8898545d82e96d1dd2d8",
+  "src/tsl/model/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "src/tsl/model/gpt.py": "66b85e1e21099fd9497a084c27720006d7e22033c3c1976e60b215aeea4e112d",
+  "src/tsl/paths.py": "3b9ee56e59d3203271f4abe19d1fea6b52182cfe7992548b3a1d851873dc34f6",
+  "src/tsl/rl/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "src/tsl/rl/grpo.py": "087c103b9e0694ad4bbab2155ecc76c46a06598fb830493ef3f9790aaa778d87",
+  "src/tsl/train/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "src/tsl/train/heal.py": "3270a7327e32b8f5e41cd7739ecaa9b9653e38b3bd5bd0053ad7189b5c592182",
+  "src/tsl/train/teacher.py": "6923c678d00afc206d8afd31fdec90b422b10bc6d23b2cc25fccbc6100df15fe"
+ }
+}

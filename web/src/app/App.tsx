@@ -40,8 +40,8 @@ export function App() {
           <Layers s={r.dev} />
         </section>
         <section id="rl" className={styles.section}>
-          <h2>A verifier that can be gamed, and one that cannot</h2>
-          <Rl s={s} />
+          <h2>A weak verifier can be gamed, and RL costs quality</h2>
+          <Rl dev={r.dev} held={r.heldout} />
         </section>
         <section id="systems" className={styles.section}>
           <h2>Parallelism, checked against one process</h2>

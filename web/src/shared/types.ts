@@ -19,7 +19,7 @@ export interface ParallelRow {
   comm_bytes_per_step: number; param_bytes_per_rank: number; optimizer_bytes_per_rank?: number; idle_share?: number; bubble_theory?: number;
 }
 export interface OnnxRow { model: string; mb: number; p50_ms: number; p95_ms: number; torch_p50_ms: number | null }
-export interface Claim { id: string; claim: string; value: number | null; against: number | null; passed: boolean }
+export interface Claim { id: string; claim: string; value: number | boolean | null; against: number | boolean | null; passed: boolean }
 export interface Report {
   primary: "dev" | "heldout";
   dev: Split;

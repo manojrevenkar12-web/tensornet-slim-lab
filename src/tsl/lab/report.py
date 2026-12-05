@@ -74,12 +74,15 @@ def sensitivity_table(s: dict) -> str:
                   [[r["layer"], sgn(r["delta_at_frac"], 4), pct(r["chosen"], 1)] for r in rows], "|---|---:|---:|")
 
 
-def rl_table(s: dict) -> str:
+def rl_table(dev: dict, held: dict | None) -> str:
     rows = []
-    for name, r in s["rl"].items():
-        rows.append([f"GRPO, {name} verifier", f"{pct(r['before']['strict_pass'], 0)} → {pct(r['after']['strict_pass'], 0)}",
+    for split, s in (("development", dev), ("held-out", held)):
+        if not s:
+            continue
+        for name, r in s["rl"].items():
+            rows.append([f"GRPO, {name} verifier ({split} prompts)", f"{pct(r['before']['strict_pass'], 0)} → {pct(r['after']['strict_pass'], 0)}",
                      f"{pct(r['before']['lax_pass'], 0)} → {pct(r['after']['lax_pass'], 0)}",
-                     f"{pct(r['before']['trivial'], 0)} → {pct(r['after']['trivial'], 0)}", num(r["bpb_after"])])
+                         f"{pct(r['before']['trivial'], 0)} → {pct(r['after']['trivial'], 0)}", num(r["bpb_after"])])
     return _table(["Run", "Passes strict verifier", "Passes lax verifier", "Trivial output (whitespace, comments)",
                    "Bits/byte after RL"], rows)
 
@@ -156,7 +159,7 @@ def build() -> dict:
         "primary": ("the held-out libraries (requests, httpx, pydantic, starlette, click, jinja2, rich, urllib3), never trained on"
                     if held else "the development libraries (matplotlib, SQLAlchemy); held-out not run yet"),
         "methods_table": methods_table(primary), "paired_table": paired_table(primary), "sensitivity_table": sensitivity_table(dev),
-        "rl_table": rl_table(primary), "parallel_table": parallel_table(sysr), "onnx_table": onnx_table(sysr),
+        "rl_table": rl_table(dev, held), "parallel_table": parallel_table(sysr), "onnx_table": onnx_table(sysr),
         "data_table": data_table(data), "teacher_table": teacher_table(teacher), "claims": claims_md(claims),
         "claims_held": f"{sum(c['passed'] for c in claims)} of {len(claims)}",
         "dev_vs_heldout": dev_vs_heldout(dev, held) if held else "_Held-out not run yet._",
@@ -177,11 +180,12 @@ def build() -> dict:
         vars_[f"p_{slug}"] = sgn(v["mean"])
         vars_[f"p_{slug}_ci"] = f"{sgn(v['lo'])} to {sgn(v['hi'])}"
     vars_["heal_mean"] = num(primary["heal_all"]["mean"])
-    for name, r in primary["rl"].items():
-        vars_[f"rl_{name}_bpb"] = num(r["bpb_after"])
-        for when in ("before", "after"):
-            for mk in ("strict_pass", "lax_pass", "trivial"):
-                vars_[f"rl_{name}_{when}_{mk}"] = pct(r[when][mk], 0)
+    for prefix, split in (("rl", primary), ("devrl", dev)):
+        for name, r in split["rl"].items():
+            vars_[f"{prefix}_{name}_bpb"] = num(r["bpb_after"])
+            for when in ("before", "after"):
+                for mk in ("strict_pass", "lax_pass", "trivial"):
+                    vars_[f"{prefix}_{name}_{when}_{mk}"] = pct(r[when][mk], 0)
     if sysr:
         rows = sysr["parallel"]["rows"]
         vars_["par_ok"] = f"{sum(r['matches_single_process'] for r in rows)} of {len(rows)}"

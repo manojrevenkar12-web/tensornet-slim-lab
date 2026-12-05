@@ -17,3 +17,5 @@
 .key { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s5); font-size: var(--step--1); color: var(--ink-soft); }
 .key li { display: flex; gap: var(--s2); align-items: center; }
 .key i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+
+.leader { stroke: var(--ink-faint); stroke-width: 1; }

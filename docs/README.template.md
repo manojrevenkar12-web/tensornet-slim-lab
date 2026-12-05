@@ -39,12 +39,14 @@ distillation steps from the dense teacher, identical for every method.
   {{int4_bpb}}.
 - **Healing recovers most of the damage** from every parameter-removing method: on average {{heal_mean}} bits per byte
   across all runs.
-- **A weak verifier gets gamed, and a strong one is not enough.** GRPO against the lax check (does it tokenize as
-  Python) drove that check to {{rl_lax_after_lax_pass}} while the strict pass rate fell from
-  {{rl_lax_before_strict_pass}} to {{rl_lax_after_strict_pass}}. Against the strict verifier, strict passes rose
-  from {{rl_strict_before_strict_pass}} to {{rl_strict_after_strict_pass}}. But both policies lost language quality
-  (bits per byte {{rl_strict_bpb}} after the strict run): with a KL penalty of 0.02 the model learns generic valid
-  code. A reward pipeline needs a quality gate next to the verifier.
+- **Reward hacking showed up on one prompt set and not the other.** On the development prompts, GRPO against the
+  lax check (does it tokenize as Python) drove it to {{devrl_lax_after_lax_pass}} while strict passes fell from
+  {{devrl_lax_before_strict_pass}} to {{devrl_lax_after_strict_pass}}. On the held-out prompts the same run raised
+  strict passes from {{rl_lax_before_strict_pass}} to {{rl_lax_after_strict_pass}}, so that pre-registered claim
+  failed: with one seed per run, a lax verifier can be gamed but is not always. The strict verifier held on both
+  ({{rl_strict_after_strict_pass}} strict passes on held-out). Every RL run cost language quality (bits per byte
+  {{rl_strict_bpb}} after the strict run, against {{teacher_bpb}}): KL 0.02 is too weak, and a reward pipeline
+  needs a quality gate next to the verifier.
 - **{{par_ok}} parallel runs match one process** (largest difference {{par_worst}}).
 
 **Pre-registered claims:** {{claims_held}} hold ([below](#claims)).
@@ -95,8 +97,9 @@ development windows and recorded with its hash:
 {{rl_table}}
 
 Prompts for training come from the training libraries; the scores above are on held-back prompts. The lax verifier
-accepts any text that tokenizes as Python, so the policy learns to satisfy it without writing code; the strict one
-also needs balanced brackets and real names or numbers. Both runs cost language quality at KL 0.02. See
+accepts any text that tokenizes as Python, so the policy can satisfy it without writing code, as it did on the
+development prompts; the strict one also needs balanced brackets and real names or numbers. Each run is
+one seed. Every run cost language quality at KL 0.02. See
 [ADR 0003](docs/adr/0003-rl-verifier-design.md).
 
 ## Parallelism, written out
@@ -134,8 +137,8 @@ locked in [`reports/heldout.lock`](reports/heldout.lock).
 - **CPU only.** Parallel runs use gloo on 2 cores, so their timings are not GPU timings; the checks of correctness
   and communication volume are what transfer. Megatron-LM and NeMo are not used here.
 - **Quantisation is round-to-nearest** (per channel, or per group of 32), not GPTQ or AWQ.
-- **RL** is a small GRPO run with a toy task. It shows reward hacking, a verifier fix and the quality cost of
-  a weak KL penalty, not coding ability. A real run would add a quality gate (bits per byte on held-back text) to the reward.
+- **RL** is a small GRPO run with a toy task. It shows reward hacking on one prompt set (not reproduced on
+  the other, one seed each), a stricter verifier and the quality cost of a weak KL penalty, not coding ability. A real run would add a quality gate (bits per byte on held-back text) to the reward.
 
 ## Run it
 

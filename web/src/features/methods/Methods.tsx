@@ -16,7 +16,7 @@ export function Methods({ s }: { s: Split }) {
             <td className="num">{num(s.teacher.bpb)}</td><td>–</td><td>–</td><td className="num">{num(s.teacher.torch_p50_ms, 1)}</td></tr>
           {rows.map(([k, m]) => (
             <tr key={k}>
-              <th scope="row"><i className={`${styles.sw} ${styles[FAMILY[m.method]]}`} />{label(k, m)}</th>
+              <th scope="row"><i className={`${styles.sw} ${styles[FAMILY[m.method]]}`} />{label(m)}</th>
               <td className="num">{pct(m.bytes_frac, 1)}</td>
               <td className="num">{num(m.bpb_before)}</td>
               <td className="num">{num(m.bpb_after)} <span className={styles.sd}>± {num(m.bpb_after_sd, 3)}</span></td>

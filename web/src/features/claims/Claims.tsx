@@ -1,7 +1,8 @@
 import type { Claim } from "../../shared/types";
 import styles from "./Claims.module.css";
 
-const show = (v: number | null) => (v == null ? "–" : Math.abs(v) >= 10 ? v.toFixed(0) : v.toFixed(3));
+const show = (v: number | boolean | null) =>
+  v == null ? "–" : typeof v === "boolean" ? (v ? "yes" : "no") : Math.abs(v) >= 10 ? v.toFixed(0) : v.toFixed(3);
 
 export function Claims({ claims, primary }: { claims: Claim[]; primary: string }) {
   if (claims.length === 0) return <p>No claims in this report.</p>;
