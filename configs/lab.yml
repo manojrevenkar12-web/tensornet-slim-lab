@@ -1,0 +1,65 @@
+# Everything that decides behaviour lives here, so the held-out lock can hash it.
+seeds:
+  dev: [1, 2, 3]
+  heldout: [101, 102, 103]
+
+corpus:
+  # Real Python source from installed libraries. Paths are resolved against the stdlib and site-packages.
+  train: [stdlib, numpy, networkx, sympy, pip, setuptools]
+  dev_eval: [matplotlib, sqlalchemy]
+  heldout_eval: [requests, httpx, pydantic, starlette, click, jinja2, rich, urllib3]
+  stdlib_exclude: [site-packages, dist-packages, test, tests, idlelib, lib2to3, turtledemo, __phello__]
+  min_bytes: 400
+  max_bytes: 200000
+  max_line_chars: 400
+  max_non_ascii: 0.02
+  train_max_mb: 24
+  minhash: {shingle: 5, perm: 64, bands: 16, threshold: 0.8}
+
+tokenizer: {vocab: 2048, sample_mb: 8}
+
+model: {d_model: 192, n_layer: 4, n_head: 4, ctx: 128, mlp_mult: 4}
+
+teacher:
+  steps: 2400
+  batch: 32
+  lr: 0.002
+  warmup: 100
+  checkpoints_at: [600, 1200, 1800, 2400]
+  seed: 0
+
+eval:
+  windows: 256          # fixed windows of ctx tokens per eval set
+  window_seed: 7
+
+compress:
+  # Fraction of the compressible linear parameters kept (attention and MLP in every block).
+  budgets: [0.5, 0.25]
+  methods: [mpo, mpo_sensitive, svd, prune_structured, int8, int4]
+  mpo_cores: 3
+  int4_group: 32
+  calib_windows: 32
+  heal_steps: 150
+  heal_batch: 16
+  heal_lr: 0.0005
+  heal_temp: 2.0
+
+parallel:
+  world_sizes: [2, 4]
+  steps: 6
+  batch: 8
+  microbatches: 4
+  tolerance: 1.0e-4
+
+deploy:
+  seq: 128
+  repeats: 30
+
+rl:
+  steps: 60
+  prompts_per_step: 8
+  group: 6
+  new_tokens: 24
+  lr: 0.0002
+  kl: 0.02
+  min_code_tokens: 3

@@ -1,0 +1,59 @@
+{
+ "stats": {
+  "train": {
+   "collected": 3692,
+   "after_filter": 3304,
+   "after_exact": 3299,
+   "after_near": 3267,
+   "decontaminated": 113,
+   "decontaminated_examples": [
+    "pip/_vendor/requests/__init__.py",
+    "pip/_vendor/requests/__version__.py",
+    "pip/_vendor/requests/_internal_utils.py",
+    "pip/_vendor/requests/_types.py",
+    "pip/_vendor/requests/adapters.py",
+    "pip/_vendor/requests/api.py",
+    "pip/_vendor/requests/auth.py",
+    "pip/_vendor/requests/certs.py"
+   ],
+   "final_docs": 1460,
+   "final_mb": 24.0
+  },
+  "dev_eval": {
+   "collected": 508,
+   "after_filter": 487,
+   "after_exact": 487,
+   "after_near": 487,
+   "final_docs": 487,
+   "final_mb": 14.05
+  },
+  "heldout_eval": {
+   "collected": 361,
+   "after_filter": 325,
+   "after_exact": 325,
+   "after_near": 313,
+   "final_docs": 313,
+   "final_mb": 4.66
+  }
+ },
+ "tokenizer": "fb3be62aa8cf7665",
+ "splits": {
+  "train": {
+   "tokens": 8671412,
+   "bytes": 24002834,
+   "sha": "001bcceb232c9712"
+  },
+  "dev_eval": {
+   "tokens": 5091984,
+   "bytes": 14048687,
+   "sha": "cba433037c4a2258",
+   "windows_sha": "e9d7a4f4faf9eb08"
+  },
+  "heldout_eval": {
+   "tokens": 1643536,
+   "bytes": 4667010,
+   "sha": "166f15bc963f2a52",
+   "windows_sha": "33d83901378904ce"
+  }
+ }
+}

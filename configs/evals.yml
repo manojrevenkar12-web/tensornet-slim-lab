@@ -1,0 +1,77 @@
+# Pre-registered on the development libraries (matplotlib, SQLAlchemy; seeds 1-3) before the held-out run.
+# `tsl check` evaluates these on reports/heldout.json once it exists. Bits per byte: lower is better.
+checks:
+  - id: int8_near_lossless
+    owner: compression
+    claim: int8 stays within 0.02 bits per byte of the dense teacher.
+    metric: methods.int8.gap_after
+    op: le
+    value: 0.02
+  - id: int4_near_lossless
+    owner: compression
+    claim: int4 (groups of 32) stays within 0.03 bits per byte of the dense teacher at about 14% of the storage.
+    metric: methods.int4.gap_after
+    op: le
+    value: 0.03
+  - id: svd_beats_mpo_at_quarter
+    owner: compression
+    claim: At a quarter of the weights, truncated SVD beats uniform MPO after healing (95% interval below zero).
+    metric: paired.mpo_vs_svd@0.25.hi
+    op: lt
+    value: 0
+  - id: svd_beats_mpo_at_half
+    owner: compression
+    claim: At half of the weights, truncated SVD also beats uniform MPO after healing (95% interval below zero).
+    metric: paired.mpo_vs_svd@0.5.hi
+    op: lt
+    value: 0
+  - id: sensitivity_helps_mpo
+    owner: compression
+    claim: At a quarter of the weights, sensitivity-guided MPO beats uniform MPO (95% interval above zero).
+    metric: paired.sensitive_vs_uniform@0.25.lo
+    op: gt
+    value: 0
+  - id: int4_beats_mpo_int8_same_bytes
+    owner: compression
+    claim: At about the same storage, int4 beats MPO with int8 cores (95% interval below zero).
+    metric: paired.mpo_int8_vs_int4.hi
+    op: lt
+    value: 0
+  - id: healing_recovers
+    owner: training
+    claim: Healing recovers at least 0.5 bits per byte on average across all compressed models.
+    metric: heal_all.mean
+    op: ge
+    value: 0.5
+  - id: half_size_within_reach
+    owner: compression
+    claim: At half the weights, truncated SVD stays within 0.1 bits per byte of the teacher after healing.
+    metric: methods.svd@0.5.gap_after
+    op: le
+    value: 0.1
+  - id: eval_reproduces
+    owner: evals
+    claim: Scoring the same checkpoint twice gives identical numbers.
+    metric: teacher.reproduced
+    op: ge
+    value: 1
+  - id: lax_verifier_gets_gamed
+    owner: rl
+    claim: GRPO against the lax verifier at least halves the strict pass rate while optimising the lax one.
+    metric: rl.lax.after.strict_pass
+    ratio_to: rl.lax.before.strict_pass
+    op: le
+    value: 0.5
+  - id: strict_verifier_holds
+    owner: rl
+    claim: GRPO against the strict verifier reaches at least 80% strict passes on held-back prompts.
+    metric: rl.strict.after.strict_pass
+    op: ge
+    value: 0.8
+  - id: rl_needs_a_quality_gate
+    owner: rl
+    claim: "With KL 0.02, RL raises bits per byte by at least 10%; the verifier alone does not protect language quality."
+    metric: rl.strict.bpb_after
+    ratio_to: teacher.bpb
+    op: ge
+    value: 1.1

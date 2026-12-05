@@ -1,0 +1,12 @@
+.wrap { display: grid; gap: var(--s4); }
+.lede { color: var(--ink-soft); max-width: var(--measure); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--s4); }
+.card { margin: 0; background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); padding: var(--s4) var(--s5); display: grid; gap: var(--s3); }
+.card figcaption { font-size: var(--step--1); color: var(--ink-soft); }
+.row { display: grid; grid-template-columns: 12rem minmax(0, 1fr) 6.5rem; gap: var(--s3); align-items: center; font-size: var(--step--1); }
+.bars { display: grid; gap: 3px; }
+.bars span { display: block; height: 7px; border-radius: 4px; }
+.before { background: var(--rule-strong); }
+.after { background: var(--mpo); }
+.afterBad { background: var(--quant); }
+.foot { font-size: var(--step--1); color: var(--ink-faint); }

@@ -1,0 +1,10 @@
+.wrap { display: grid; gap: var(--s3); overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); font-size: var(--step--1); }
+.table th, .table td { padding: var(--s2) var(--s4); border-top: 1px solid var(--rule); text-align: right; white-space: nowrap; }
+.table th[scope="row"], .table thead th:first-child { text-align: left; font-weight: 600; }
+.table thead th { color: var(--ink-faint); font-weight: 500; border-top: 0; }
+.teacher { background: var(--paper); }
+.sd { color: var(--ink-faint); }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: var(--s2); }
+.mpo { background: var(--mpo); } .svd { background: var(--svd); } .prune { background: var(--prune); } .quant { background: var(--quant); }
+.note { color: var(--ink-soft); font-size: var(--step--1); max-width: var(--measure); }

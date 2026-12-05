@@ -1,0 +1,21 @@
+.hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: var(--s7); padding: var(--s8) 0 var(--s6); align-items: center; }
+@media (max-width: 880px) { .hero { grid-template-columns: 1fr; } }
+.copy { display: grid; gap: var(--s5); }
+.copy h1 { font-size: var(--step-4); max-width: 15ch; }
+.sub { font-size: var(--step-1); color: var(--ink-soft); max-width: 54ch; line-height: 1.5; }
+.toggle { justify-self: start; display: inline-flex; gap: var(--s1); padding: var(--s1); border: 1px solid var(--rule); border-radius: var(--radius-chip); background: var(--card); }
+.toggle button { white-space: nowrap; border: 0; background: transparent; padding: var(--s2) var(--s4); border-radius: var(--radius-chip); cursor: pointer; color: var(--ink-soft); }
+.toggle .on { background: var(--ink); color: var(--card); }
+.diagram { margin: 0; background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); padding: var(--s4); display: grid; gap: var(--s3); }
+.diagram svg { width: 100%; height: auto; }
+.diagram figcaption { font-size: var(--step--1); color: var(--ink-soft); }
+.matrix { fill: var(--mpo-tint); stroke: var(--ink-soft); stroke-width: 1.5; }
+.arrow { stroke: var(--ink-faint); stroke-width: 1.5; fill: none; marker-end: none; }
+.bond { stroke: var(--mpo); stroke-width: 3; fill: none; }
+.leg { stroke: var(--ink-faint); stroke-width: 2; fill: none; }
+.core { fill: var(--mpo); stroke: var(--card); stroke-width: 2; }
+.coreLabel { fill: #fff; font-family: var(--display); font-weight: 700; font-size: 15px; }
+.big { font-family: var(--display); font-weight: 700; font-size: 34px; fill: var(--ink); }
+.small { font-size: 12px; fill: var(--ink-faint); font-family: var(--body); }
+.chi { font-size: 14px; fill: var(--mpo); font-weight: 700; font-family: var(--body); }
+@media (max-width: 480px) { .toggle button { padding: var(--s2) var(--s3); font-size: var(--step--1); } }

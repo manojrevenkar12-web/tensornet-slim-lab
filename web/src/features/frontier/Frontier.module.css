@@ -1,0 +1,19 @@
+.fig { margin: 0; background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); padding: var(--s4) var(--s5); display: grid; gap: var(--s3); }
+.fig svg { width: 100%; height: auto; overflow: visible; }
+.toggle { justify-self: start; display: inline-flex; gap: var(--s1); padding: var(--s1); border: 1px solid var(--rule); border-radius: var(--radius-chip); }
+.toggle button { border: 0; background: transparent; padding: var(--s1) var(--s4); border-radius: var(--radius-chip); cursor: pointer; color: var(--ink-soft); font-size: var(--step--1); }
+.toggle .on { background: var(--ink); color: var(--card); }
+.grid { stroke: var(--rule); }
+.tick { font-size: 11px; fill: var(--ink-faint); font-family: var(--body); }
+.axis { font-size: 12px; fill: var(--ink-soft); font-family: var(--body); }
+.teacher { stroke: var(--ink); stroke-dasharray: 4 4; }
+.teacherLabel { font-size: 12px; font-weight: 600; fill: var(--ink); font-family: var(--body); }
+.dot { stroke: var(--card); stroke-width: 2; }
+.pointLabel { font-size: 11.5px; fill: var(--ink-soft); font-family: var(--body); }
+.mpo { fill: var(--mpo); background: var(--mpo); }
+.svd { fill: var(--svd); background: var(--svd); }
+.prune { fill: var(--prune); background: var(--prune); }
+.quant { fill: var(--quant); background: var(--quant); }
+.key { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s5); font-size: var(--step--1); color: var(--ink-soft); }
+.key li { display: flex; gap: var(--s2); align-items: center; }
+.key i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }

@@ -1,0 +1,11 @@
+.page { max-width: 1180px; margin: 0 auto; padding: 0 var(--s5); }
+.top { display: flex; justify-content: space-between; align-items: center; padding: var(--s5) 0; border-bottom: 1px solid var(--rule); gap: var(--s4); flex-wrap: wrap; }
+.brand { font-family: var(--display); font-weight: 650; font-size: var(--step-1); letter-spacing: -0.01em; }
+.top nav { display: flex; gap: var(--s5); font-size: var(--step--1); }
+.top nav a { text-decoration: none; color: var(--ink-soft); }
+.top nav a:hover { color: var(--ink); }
+.section { padding: var(--s8) 0 0; display: grid; gap: var(--s4); }
+.section h2 { font-size: var(--step-3); max-width: 22ch; }
+.lede { color: var(--ink-soft); max-width: var(--measure); }
+.foot { margin: var(--s8) 0 var(--s6); padding-top: var(--s4); border-top: 1px solid var(--rule); color: var(--ink-faint); font-size: var(--step--1); }
+.foot code { font-size: 0.95em; }

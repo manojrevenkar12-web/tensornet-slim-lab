@@ -1,0 +1,9 @@
+.skeleton { display: grid; gap: var(--s4); padding: var(--s8) 0; }
+.line, .block { background: linear-gradient(90deg, var(--rule) 0%, var(--card) 50%, var(--rule) 100%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; border-radius: 8px; }
+.line { height: 22px; }
+.block { height: 220px; border-radius: var(--radius); }
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.panel { margin: var(--s8) 0; padding: var(--s6); background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); max-width: var(--measure); display: grid; gap: var(--s3); }
+.panel h2 { font-size: var(--step-2); }
+.panel code { background: var(--paper); padding: 1px 6px; border-radius: 6px; }
+.button { justify-self: start; border: 0; background: var(--ink); color: var(--card); padding: var(--s2) var(--s5); border-radius: var(--radius-chip); cursor: pointer; }
